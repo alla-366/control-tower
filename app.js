@@ -73,11 +73,7 @@ document.getElementById('globalSearch').addEventListener('keydown',e=>{if(e.key=
 function clock(){/* intentionally no live clock in the global header */}
 
 
-// Load each page fragment from pages/ while keeping the shared application shell in index.html.
-async function loadPages(){
- const names=['home','servers','groups','credentials','connections','discovery','jobs','activity','installed','catalog','integrations','profile','settings','users'];
- const host=document.getElementById('pageContainer');
- await Promise.all(names.map(async name=>{const response=await fetch(`pages/${name}.html`);if(!response.ok)throw new Error(`Could not load pages/${name}.html`);host.insertAdjacentHTML('beforeend',await response.text());}));
- renderServers();go('home');
-}
-loadPages().catch(err=>{console.error(err);document.getElementById('pageContainer').innerHTML='<div class="card empty">Could not load page files. Run this project through a local web server (not by opening index.html directly).</div>';});
+
+// All page sections are embedded in index.html; navigation switches views locally.
+renderServers();
+go('home');
