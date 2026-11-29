@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Control Tower</title><link rel="stylesheet" href="css/styles.css"></head><body><div class="app"><aside class="sidebar">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Control Tower</title><link rel="stylesheet" href="styles.css"></head><body><div class="app"><aside class="sidebar">
   <div class="brand"><div class="brand-mark">⌖</div><div class="brand-copy"><div class="brand-name">CONTROL TOWER</div><div class="brand-sub">INFRASTRUCTURE MANAGEMENT</div></div></div>
   <nav class="nav">
     <div class="nav-caption">WORKSPACE</div>
@@ -24,7 +24,112 @@
     <button class="icon-button" title="Notifications" onclick="notify('No new notifications')">♧</button>
     <div class="user-chip"><span class="avatar">AD</span> ADMIN</div>
   </div>
-</header><div class="content" id="pageContainer"></div></main></div><!-- ADD SERVER DIALOG -->
+</header><div class="content" id="pageContainer"><section class="page" id="page-home">
+  <div class="page-head"><div><div class="eyebrow">Operations overview</div><h1>Infrastructure Overview</h1><p>At-a-glance status of your managed infrastructure and exporter fleet.</p></div><div class="actions"><button class="btn" onclick="notify('Dashboard refreshed (demo)')">↻ Refresh</button><button class="btn primary" onclick="go('servers')">＋ Add server</button></div></div>
+  <div class="grid metrics">
+    <div class="card metric"><span class="metric-mark">▤</span><div class="metric-label">Managed servers</div><div class="metric-value" id="m-total">24</div><div class="metric-foot">Registered in inventory</div></div>
+    <div class="card metric"><span class="metric-mark">▣</span><div class="metric-label">Active exporters</div><div class="metric-value">18</div><div class="metric-foot">Across managed hosts</div></div>
+    <div class="card metric"><span class="metric-mark">●</span><div class="metric-label">Healthy systems</div><div class="metric-value">21</div><div class="metric-foot">Last reported status</div></div>
+    <div class="card metric"><span class="metric-mark">!</span><div class="metric-label">Needs attention</div><div class="metric-value">03</div><div class="metric-foot">Warnings and unavailable hosts</div></div>
+  </div>
+  <div class="grid split">
+    <div class="card"><div class="card-head"><h2>Infrastructure status</h2><small>DEMO SNAPSHOT</small></div><div class="card-body">
+      <div class="status-line"><span>Manager service</span><span class="badge good">Operational</span></div>
+      <div class="status-line"><span>Deployment engine</span><span class="badge good">Operational</span></div>
+      <div class="status-line"><span>Discovery engine</span><span class="badge good">Operational</span></div>
+      <div class="status-line"><span>Monitoring integrations</span><span class="badge warn">Attention</span></div>
+      <div class="status-line"><span>Remote connections</span><span class="badge good">Operational</span></div>
+    </div></div>
+    <div class="card"><div class="card-head"><h2>Recent activity</h2><button class="btn" onclick="go('activity')">View all</button></div><div class="card-body" id="homeEvents">
+      <div class="event"><span class="event-time">10:42:15</span><span class="event-text"><b>Manager service</b> started</span></div>
+      <div class="event"><span class="event-time">10:40:08</span><span class="event-text">Server inventory synchronized</span></div>
+      <div class="event"><span class="event-time">10:35:42</span><span class="event-text">Exporter health check completed</span></div>
+      <div class="event"><span class="event-time">10:29:17</span><span class="event-text">Remote connection established</span></div>
+    </div></div>
+  </div>
+  <div class="card section-gap"><div class="card-head"><h2>Managed servers</h2><button class="btn" onclick="go('servers')">Open inventory →</button></div><div class="table-wrap"><table><thead><tr><th>Server</th><th>Operating system</th><th>Address</th><th>Status</th><th>Last check-in</th></tr></thead><tbody id="homeServerRows"></tbody></table></div></div>
+</section>
+
+<section class="page hidden" id="page-servers">
+  <div class="page-head"><div><div class="eyebrow">Administrative / Inventory</div><h1>Servers</h1><p>Register and maintain the hosts managed by Control Tower.</p></div><div class="actions"><button class="btn" onclick="notify('Inventory refreshed (demo)')">↻ Refresh</button><button class="btn primary" onclick="openServerModal()">＋ Add server</button></div></div>
+  <div class="grid metrics">
+    <div class="card metric"><div class="metric-label">Total servers</div><div class="metric-value" id="s-total">5</div><div class="metric-foot">Registered hosts</div></div>
+    <div class="card metric"><div class="metric-label">Online</div><div class="metric-value" id="s-online">3</div><div class="metric-foot">Reachable in last check</div></div>
+    <div class="card metric"><div class="metric-label">Warning</div><div class="metric-value" id="s-warning">1</div><div class="metric-foot">Partial health or stale data</div></div>
+    <div class="card metric"><div class="metric-label">Offline</div><div class="metric-value" id="s-offline">1</div><div class="metric-foot">No recent response</div></div>
+  </div>
+  <div class="card"><div class="card-head"><h2>Server inventory</h2><small id="serverCount">5 records</small></div><div class="table-tools"><input class="field search" id="serverSearch" placeholder="Search by name, address or OS..." oninput="renderServers()"><select class="field" id="serverStatus" onchange="renderServers()"><option value="all">All statuses</option><option>Online</option><option>Warning</option><option>Offline</option></select><select class="field" id="serverOS" onchange="renderServers()"><option value="all">All operating systems</option><option>Ubuntu</option><option>Debian</option><option>Rocky Linux</option><option>Windows Server</option></select></div><div class="table-wrap"><table><thead><tr><th>Server</th><th>Operating system</th><th>Connection</th><th>Status</th><th>Last check-in</th><th>Actions</th></tr></thead><tbody id="serverRows"></tbody></table></div></div>
+</section>
+
+<section class="page hidden" id="page-groups">
+  <div class="page-head"><div><div class="eyebrow">Administrative / Organization</div><h1>Server Groups</h1><p>Organize infrastructure into logical groups and environments.</p></div><button class="btn primary" onclick="notify('Group creation form will be added in the next iteration')">＋ Create group</button></div>
+  <div class="card"><div class="card-head"><h2>Groups</h2><small>EXAMPLE DATA</small></div><div class="table-wrap"><table><thead><tr><th>Group</th><th>Description</th><th>Servers</th><th>Environment</th><th>State</th><th>Actions</th></tr></thead><tbody>
+  <tr><td><b>Production</b></td><td class="muted">Customer-facing workloads</td><td>12</td><td>Production</td><td><span class="badge good">Healthy</span></td><td><button class="mini-btn" onclick="notify('Group details are a prototype')">Open</button></td></tr>
+  <tr><td><b>Databases</b></td><td class="muted">Database infrastructure</td><td>5</td><td>Critical</td><td><span class="badge warn">Attention</span></td><td><button class="mini-btn" onclick="notify('Group details are a prototype')">Open</button></td></tr>
+  <tr><td><b>Staging</b></td><td class="muted">Pre-production services</td><td>7</td><td>Staging</td><td><span class="badge good">Healthy</span></td><td><button class="mini-btn" onclick="notify('Group details are a prototype')">Open</button></td></tr>
+  </tbody></table></div></div>
+</section>
+
+<section class="page hidden" id="page-credentials">
+  <div class="page-head"><div><div class="eyebrow">Administrative / Access</div><h1>Credentials</h1><p>Manage references to credentials used for remote connections. Secrets are never displayed in this prototype.</p></div><button class="btn primary" onclick="notify('Credential form will be designed separately')">＋ Add credential</button></div>
+  <div class="card"><div class="card-head"><h2>Credential vault</h2><span class="badge neutral">SAMPLE RECORDS</span></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Username</th><th>Used by</th><th>Updated</th><th>Actions</th></tr></thead><tbody>
+  <tr><td><b>Linux production key</b></td><td>SSH private key</td><td>ct-deploy</td><td>12 servers</td><td>2026-11-20</td><td><button class="mini-btn" onclick="notify('Credential metadata only')">Details</button></td></tr>
+  <tr><td><b>Windows operations</b></td><td>WinRM</td><td>svc-control</td><td>3 servers</td><td>2026-11-18</td><td><button class="mini-btn" onclick="notify('Credential metadata only')">Details</button></td></tr>
+  </tbody></table></div></div>
+</section>
+
+<section class="page hidden" id="page-connections">
+  <div class="page-head"><div><div class="eyebrow">Administrative / Connectivity</div><h1>Connections</h1><p>Review remote connectivity configuration and recent connection checks.</p></div><button class="btn" onclick="notify('Connection checks queued (demo)')">Run checks</button></div>
+  <div class="grid split"><div class="card"><div class="card-head"><h2>Connection methods</h2></div><div class="card-body"><div class="status-line"><span>SSH</span><span class="badge good">Available</span></div><div class="status-line"><span>WinRM</span><span class="badge warn">Configuration required</span></div><div class="status-line"><span>Docker API</span><span class="badge neutral">Not configured</span></div></div></div><div class="card"><div class="card-head"><h2>Connection policy</h2></div><div class="card-body"><div class="status-line"><span>Default SSH port</span><b>22</b></div><div class="status-line"><span>Connection timeout</span><b>10 seconds</b></div><div class="status-line"><span>Retry attempts</span><b>2</b></div></div></div></div>
+</section>
+
+<section class="page hidden" id="page-discovery">
+  <div class="page-head"><div><div class="eyebrow">Tools / Discovery</div><h1>Discovery</h1><p>Inspect registered servers and identify services that may need exporters.</p></div><button class="btn primary" onclick="notify('Discovery job queued (demo)')">▶ Start discovery</button></div>
+  <div class="grid metrics"><div class="card metric"><div class="metric-label">Targets in scope</div><div class="metric-value">24</div><div class="metric-foot">Registered servers only</div></div><div class="card metric"><div class="metric-label">Services found</div><div class="metric-value">46</div><div class="metric-foot">Last demo scan</div></div><div class="card metric"><div class="metric-label">Exporter suggestions</div><div class="metric-value">08</div><div class="metric-foot">Potential matches</div></div><div class="card metric"><div class="metric-label">Last discovery</div><div class="metric-value" style="font-size:19px">Today</div><div class="metric-foot">10:35 UTC</div></div></div>
+  <div class="card"><div class="card-head"><h2>Discovered services</h2><small>ILLUSTRATIVE RESULTS</small></div><div class="table-wrap"><table><thead><tr><th>Server</th><th>Detected service</th><th>Port</th><th>Suggested exporter</th><th>Action</th></tr></thead><tbody><tr><td>DB-SRV-02</td><td>PostgreSQL</td><td>5432</td><td>Postgres Exporter</td><td><button class="mini-btn" onclick="notify('Suggestion selected (demo)')">Review</button></td></tr><tr><td>APP-SRV-03</td><td>Redis</td><td>6379</td><td>Redis Exporter</td><td><button class="mini-btn" onclick="notify('Suggestion selected (demo)')">Review</button></td></tr><tr><td>PROD-SRV-01</td><td>Node / OS metrics</td><td>9100</td><td>Node Exporter</td><td><button class="mini-btn" onclick="notify('Suggestion selected (demo)')">Review</button></td></tr></tbody></table></div></div>
+</section>
+
+<section class="page hidden" id="page-jobs">
+  <div class="page-head"><div><div class="eyebrow">Tools / Execution</div><h1>Operations & Jobs</h1><p>Track deployment, update, removal and discovery operations.</p></div><button class="btn" onclick="notify('No new jobs to refresh')">↻ Refresh</button></div>
+  <div class="card"><div class="card-head"><h2>Recent jobs</h2><small>DEMO HISTORY</small></div><div class="table-wrap"><table><thead><tr><th>Job ID</th><th>Operation</th><th>Target</th><th>Started</th><th>Duration</th><th>Status</th><th>Details</th></tr></thead><tbody><tr><td>#CT-1042</td><td>Install Node Exporter</td><td>PROD-SRV-01</td><td>10:42:15</td><td>00:00:18</td><td><span class="badge good">Success</span></td><td><button class="mini-btn" onclick="notify('Job output viewer placeholder')">Logs</button></td></tr><tr><td>#CT-1041</td><td>Service discovery</td><td>Production group</td><td>10:35:42</td><td>00:01:24</td><td><span class="badge good">Success</span></td><td><button class="mini-btn" onclick="notify('Job output viewer placeholder')">Logs</button></td></tr><tr><td>#CT-1040</td><td>Update Redis Exporter</td><td>APP-SRV-03</td><td>10:20:09</td><td>00:00:31</td><td><span class="badge bad">Failed</span></td><td><button class="mini-btn" onclick="notify('Job output viewer placeholder')">Logs</button></td></tr></tbody></table></div></div>
+</section>
+
+<section class="page hidden" id="page-activity">
+  <div class="page-head"><div><div class="eyebrow">Tools / Audit</div><h1>Activity Log</h1><p>Chronological record of administrative actions and system events.</p></div><button class="btn" onclick="notify('Export is not implemented in this UI prototype')">↓ Export log</button></div>
+  <div class="card"><div class="card-head"><h2>Event stream</h2><span class="badge neutral">DEMO EVENTS</span></div><div class="card-body"><div class="event"><span class="event-time">10:42:15</span><span class="event-text"><b>System</b> — Manager service started</span></div><div class="event"><span class="event-time">10:40:08</span><span class="event-text"><b>Admin</b> — Server inventory synchronized</span></div><div class="event"><span class="event-time">10:35:42</span><span class="event-text"><b>Discovery</b> — Service discovery completed on 12 targets</span></div><div class="event"><span class="event-time">10:29:17</span><span class="event-text"><b>System</b> — Remote connection established to DB-SRV-02</span></div><div class="event"><span class="event-time">10:20:40</span><span class="event-text"><b>Admin</b> — Exporter update operation failed on APP-SRV-03</span></div></div></div>
+</section>
+
+<section class="page hidden" id="page-installed">
+  <div class="page-head"><div><div class="eyebrow">Exporters / Fleet</div><h1>Installed Exporters</h1><p>Review exporter instances deployed across your infrastructure.</p></div><button class="btn primary" onclick="go('catalog')">＋ Deploy exporter</button></div>
+  <div class="card"><div class="card-head"><h2>Exporter instances</h2><small>EXAMPLE DATA</small></div><div class="table-wrap"><table><thead><tr><th>Exporter</th><th>Server</th><th>Version</th><th>Runtime</th><th>Status</th><th>Actions</th></tr></thead><tbody><tr><td><b>Node Exporter</b></td><td>PROD-SRV-01</td><td>1.8.2</td><td>systemd</td><td><span class="badge good">Running</span></td><td><button class="mini-btn" onclick="notify('Exporter details placeholder')">Details</button></td></tr><tr><td><b>Postgres Exporter</b></td><td>DB-SRV-02</td><td>0.16.0</td><td>Docker</td><td><span class="badge good">Running</span></td><td><button class="mini-btn" onclick="notify('Exporter details placeholder')">Details</button></td></tr><tr><td><b>Redis Exporter</b></td><td>APP-SRV-03</td><td>1.62.0</td><td>systemd</td><td><span class="badge warn">Unhealthy</span></td><td><button class="mini-btn" onclick="notify('Exporter details placeholder')">Details</button></td></tr></tbody></table></div></div>
+</section>
+
+<section class="page hidden" id="page-catalog">
+  <div class="page-head"><div><div class="eyebrow">Exporters / Library</div><h1>Exporter Catalog</h1><p>Browse available native and external exporter packages.</p></div><button class="btn" onclick="notify('Catalog synchronization is not connected')">↻ Sync catalog</button></div>
+  <div class="card"><div class="table-tools"><input class="field search" placeholder="Search exporter catalog..." oninput="filterCatalog(this.value)"><select class="field"><option>All types</option><option>Native</option><option>External</option></select></div><div class="table-wrap"><table><thead><tr><th>Exporter</th><th>Category</th><th>Type</th><th>Platforms</th><th>Package</th><th>Action</th></tr></thead><tbody id="catalogRows"><tr><td><b>Node Exporter</b></td><td>Operating system</td><td><span class="badge blue">External</span></td><td>Linux</td><td>Prometheus</td><td><button class="mini-btn" onclick="notify('Deployment wizard placeholder')">Configure</button></td></tr><tr><td><b>PostgreSQL Exporter</b></td><td>Database</td><td><span class="badge blue">External</span></td><td>Linux / Docker</td><td>Prometheus</td><td><button class="mini-btn" onclick="notify('Deployment wizard placeholder')">Configure</button></td></tr><tr><td><b>Control Tower Host Collector</b></td><td>Infrastructure</td><td><span class="badge good">Native</span></td><td>Linux</td><td>Control Tower</td><td><button class="mini-btn" onclick="notify('Deployment wizard placeholder')">Configure</button></td></tr><tr><td><b>Redis Exporter</b></td><td>Database / Cache</td><td><span class="badge blue">External</span></td><td>Linux / Docker</td><td>Prometheus</td><td><button class="mini-btn" onclick="notify('Deployment wizard placeholder')">Configure</button></td></tr></tbody></table></div></div>
+</section>
+
+<section class="page hidden" id="page-integrations">
+  <div class="page-head"><div><div class="eyebrow">Exporters / Monitoring</div><h1>Monitoring Integrations</h1><p>Configure how exporter data is exposed or delivered to monitoring systems.</p></div><button class="btn primary" onclick="notify('Integration wizard placeholder')">＋ Add integration</button></div>
+  <div class="grid split"><div class="card"><div class="card-head"><h2>Connected platforms</h2></div><div class="card-body"><div class="status-line"><span>Prometheus</span><span class="badge good">Connected</span></div><div class="status-line"><span>Zabbix</span><span class="badge warn">Setup required</span></div><div class="status-line"><span>PRTG</span><span class="badge neutral">Not configured</span></div></div></div><div class="card"><div class="card-head"><h2>Data delivery</h2></div><div class="card-body"><div class="status-line"><span>Prometheus</span><span class="muted">HTTP scrape endpoint</span></div><div class="status-line"><span>Zabbix</span><span class="muted">Agent / Sender / API</span></div><div class="status-line"><span>PRTG</span><span class="muted">Custom sensors / API</span></div></div></div></div>
+</section>
+
+<section class="page hidden" id="page-profile">
+  <div class="page-head"><div><div class="eyebrow">Account</div><h1>Profile</h1><p>Personal account details and interface preferences.</p></div><button class="btn primary" onclick="notify('Profile changes saved locally (demo)')">Save changes</button></div>
+  <div class="card"><div class="card-head"><h2>Account information</h2></div><div class="card-body"><div class="form-grid"><div class="form-group"><label>Display name</label><input value="Administrator"></div><div class="form-group"><label>Username</label><input value="admin" disabled></div><div class="form-group"><label>Email address</label><input value="admin@example.local"></div><div class="form-group"><label>Role</label><input value="System Administrator" disabled></div></div></div></div>
+</section>
+
+<section class="page hidden" id="page-settings">
+  <div class="page-head"><div><div class="eyebrow">System</div><h1>Control Tower Settings</h1><p>Application-wide configuration for the manager instance.</p></div><button class="btn primary" onclick="notify('Settings saved locally (demo)')">Save settings</button></div>
+  <div class="card"><div class="card-head"><h2>General configuration</h2></div><div class="card-body"><div class="form-grid"><div class="form-group"><label>Instance name</label><input value="Control Tower"></div><div class="form-group"><label>Timezone</label><select><option>UTC</option><option>Local system time</option></select></div><div class="form-group"><label>Default connection timeout (seconds)</label><input value="10" type="number"></div><div class="form-group"><label>Job retention (days)</label><input value="30" type="number"></div></div></div></div>
+  <div class="card section-gap"><div class="card-head"><h2>Execution engine</h2></div><div class="card-body"><div class="status-line"><span>Current deployment provider</span><b>Ansible (planned adapter)</b></div><div class="status-line"><span>Execution mode</span><b>Manager initiated</b></div><div class="status-line"><span>Configuration status</span><span class="badge warn">Prototype only</span></div></div></div>
+</section>
+
+<section class="page hidden" id="page-users">
+  <div class="page-head"><div><div class="eyebrow">System / Security</div><h1>Users & Access</h1><p>Manage user accounts, roles and access boundaries.</p></div><button class="btn primary" onclick="notify('User invitation flow will be designed later')">＋ Invite user</button></div>
+  <div class="card"><div class="card-head"><h2>Users</h2><small>DEMO ACCOUNTS</small></div><div class="table-wrap"><table><thead><tr><th>User</th><th>Username</th><th>Role</th><th>Last activity</th><th>Status</th><th>Actions</th></tr></thead><tbody><tr><td><b>Administrator</b></td><td>admin</td><td>System Administrator</td><td>Just now</td><td><span class="badge good">Active</span></td><td><button class="mini-btn" onclick="notify('User editor placeholder')">Edit</button></td></tr><tr><td><b>Operations User</b></td><td>ops-user</td><td>Operator</td><td>Yesterday</td><td><span class="badge good">Active</span></td><td><button class="mini-btn" onclick="notify('User editor placeholder')">Edit</button></td></tr></tbody></table></div></div>
+</section>
+</div></main></div><!-- ADD SERVER DIALOG -->
 <div class="modal-backdrop" id="serverModal">
 <div class="modal">
   <div class="modal-head"><h3 id="modalTitle">Register a server</h3><button class="close" onclick="closeServerModal()">×</button></div>
@@ -40,4 +145,4 @@
   </form>
 </div>
 </div>
-<div class="toast" id="toast"></div><div class="toast" id="toast"></div><script src="js/app.js"></script></body></html>
+<div class="toast" id="toast"></div><script src="app.js"></script></body></html>
