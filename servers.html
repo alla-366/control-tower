@@ -1,0 +1,10 @@
+<section class="page hidden" id="page-servers">
+  <div class="page-head"><div><div class="eyebrow">Administrative / Inventory</div><h1>Servers</h1><p>Register and maintain the hosts managed by Control Tower.</p></div><div class="actions"><button class="btn" onclick="notify('Inventory refreshed (demo)')">↻ Refresh</button><button class="btn primary" onclick="openServerModal()">＋ Add server</button></div></div>
+  <div class="grid metrics">
+    <div class="card metric"><div class="metric-label">Total servers</div><div class="metric-value" id="s-total">5</div><div class="metric-foot">Registered hosts</div></div>
+    <div class="card metric"><div class="metric-label">Online</div><div class="metric-value" id="s-online">3</div><div class="metric-foot">Reachable in last check</div></div>
+    <div class="card metric"><div class="metric-label">Warning</div><div class="metric-value" id="s-warning">1</div><div class="metric-foot">Partial health or stale data</div></div>
+    <div class="card metric"><div class="metric-label">Offline</div><div class="metric-value" id="s-offline">1</div><div class="metric-foot">No recent response</div></div>
+  </div>
+  <div class="card"><div class="card-head"><h2>Server inventory</h2><small id="serverCount">5 records</small></div><div class="table-tools"><input class="field search" id="serverSearch" placeholder="Search by name, address or OS..." oninput="renderServers()"><select class="field" id="serverStatus" onchange="renderServers()"><option value="all">All statuses</option><option>Online</option><option>Warning</option><option>Offline</option></select><select class="field" id="serverOS" onchange="renderServers()"><option value="all">All operating systems</option><option>Ubuntu</option><option>Debian</option><option>Rocky Linux</option><option>Windows Server</option></select></div><div class="table-wrap"><table><thead><tr><th>Server</th><th>Operating system</th><th>Connection</th><th>Status</th><th>Last check-in</th><th>Actions</th></tr></thead><tbody id="serverRows"></tbody></table></div></div>
+</section>

@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Control Tower</title><link rel="stylesheet" href="css/styles.css"></head><body><div class="app"><aside class="sidebar">
+  <div class="brand"><div class="brand-mark">⌖</div><div class="brand-copy"><div class="brand-name">CONTROL TOWER</div><div class="brand-sub">INFRASTRUCTURE MANAGEMENT</div></div></div>
+  <nav class="nav">
+    <div class="nav-caption">WORKSPACE</div>
+    <button class="nav-item active" data-page="home"><span class="nav-icon">▦</span><span class="nav-label">Home</span></button>
+    <button class="nav-item" data-page="administrative"><span class="nav-icon">⚙</span><span class="nav-label">Administrative</span><span class="nav-chevron">▾</span></button>
+    <div class="subnav" id="sub-administrative">
+      <button data-page="servers">Servers</button><button data-page="groups">Server Groups</button><button data-page="credentials">Credentials</button><button data-page="connections">Connections</button>
+    </div>
+    <button class="nav-item" data-page="tools"><span class="nav-icon">⌘</span><span class="nav-label">Tools</span><span class="nav-chevron">▾</span></button>
+    <div class="subnav" id="sub-tools"><button data-page="discovery">Discovery</button><button data-page="jobs">Operations & Jobs</button><button data-page="activity">Activity Log</button></div>
+    <button class="nav-item" data-page="exporters"><span class="nav-icon">▣</span><span class="nav-label">Exporters</span><span class="nav-chevron">▾</span></button>
+    <div class="subnav" id="sub-exporters"><button data-page="installed">Installed Exporters</button><button data-page="catalog">Exporter Catalog</button><button data-page="integrations">Monitoring Integrations</button></div>
+    <button class="nav-item" data-page="profile"><span class="nav-icon">◉</span><span class="nav-label">Profile</span></button>
+    <div class="nav-caption" style="margin-top:20px">SYSTEM</div>
+    <button class="nav-item" data-page="settings"><span class="nav-icon">⚑</span><span class="nav-label">Control Tower Settings</span></button>
+    <button class="nav-item" data-page="users"><span class="nav-icon">♙</span><span class="nav-label">Users & Access</span></button>
+  </nav>
+  <div class="sidebar-bottom">CONTROL TOWER · UI PROTOTYPE<br>VERSION 0.1.0 · DEMO MODE</div>
+</aside><main class="main"><header class="topbar">
+  <div class="crumb">CONTROL TOWER <span style="padding:0 7px;color:#b1bbc1">/</span><b id="breadcrumb">HOME</b></div>
+  <div class="top-actions">
+    <div class="global-search"><span class="search-icon">⌕</span><input id="globalSearch" placeholder="Search servers, exporters, jobs..."></div>
+    <button class="icon-button" title="Notifications" onclick="notify('No new notifications')">♧</button>
+    <div class="user-chip"><span class="avatar">AD</span> ADMIN</div>
+  </div>
+</header><div class="content" id="pageContainer"></div></main></div><!-- ADD SERVER DIALOG -->
+<div class="modal-backdrop" id="serverModal">
+<div class="modal">
+  <div class="modal-head"><h3 id="modalTitle">Register a server</h3><button class="close" onclick="closeServerModal()">×</button></div>
+  <form id="serverForm">
+    <div class="modal-body"><div class="form-grid">
+      <div class="form-group"><label>Server name</label><input id="fName" required placeholder="e.g. PROD-WEB-01"></div>
+      <div class="form-group"><label>IP address / hostname</label><input id="fAddress" required placeholder="192.168.10.20"></div>
+      <div class="form-group"><label>Operating system</label><select id="fOS"><option>Ubuntu 24.04</option><option>Debian 12</option><option>Rocky Linux 9</option><option>Windows Server 2022</option></select></div>
+      <div class="form-group"><label>Connection method</label><select id="fMethod"><option>SSH</option><option>WinRM</option></select></div>
+      <div class="form-group full"><label>Credential reference</label><select id="fCredential"><option>Linux production key</option><option>Windows operations</option><option>Configure later</option></select></div>
+    </div><p class="muted" style="font-size:10px;margin-top:14px">Prototype only: this form does not establish a real SSH or WinRM connection and does not store credentials.</p></div>
+    <div class="modal-foot"><button type="button" class="btn" onclick="closeServerModal()">Cancel</button><button class="btn primary" type="submit">Register server</button></div>
+  </form>
+</div>
+</div>
+<div class="toast" id="toast"></div><div class="toast" id="toast"></div><script src="js/app.js"></script></body></html>
